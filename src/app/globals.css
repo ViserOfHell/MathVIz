@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the `.dark` class that the theme script and
+   ThemeToggle put on <html> (system preference is resolved to that class). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #f4f6fb;
+  --panel: #ffffff;
+  --panel-2: #f5f7fb;
+  --ink: #0f172a;
+  --muted: #5b6779;
+  --line: #dde3ed;
+  --accent: #2563eb;
+  --accent-strong: #2563eb;
+  --accent-soft: #eef4ff;
+  --danger: #b42318;
+  --danger-soft: #fde8e6;
+  --plot-bg: #ffffff;
+  --plot-grid: rgba(15, 23, 42, 0.11);
+  --plot-origin: rgba(15, 23, 42, 0.36);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -16px rgba(15, 23, 42, 0.16);
+}
+
+.dark {
+  --canvas: #070b16;
+  --panel: #0e1424;
+  --panel-2: #151d31;
+  --ink: #e8edf7;
+  --muted: #94a3b8;
+  --line: #243049;
+  --accent: #6ea8fe;
+  --accent-strong: #2563eb;
+  --accent-soft: rgba(110, 168, 254, 0.12);
+  --danger: #fca5a5;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --plot-bg: #0b1120;
+  --plot-grid: rgba(226, 232, 240, 0.12);
+  --plot-origin: rgba(226, 232, 240, 0.42);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
+    Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--canvas);
+    background-image: radial-gradient(
+      900px 420px at 10% -10%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+}
+
+/* ---------- KaTeX ---------- */
+
+.mathviz-app .katex {
+  font-size: 1.08em;
+}
+
+.math-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent;
+}
+
+/* ---------- function-plot ---------- */
+
+.mathviz-plot {
+  position: relative;
+  color: var(--muted);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mathviz-plot svg.function-plot {
+  display: block;
+  overflow: visible;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mathviz-plot .zoom-and-drag {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.mathviz-plot .axis path,
+.mathviz-plot .axis line {
+  stroke: var(--plot-grid);
+  opacity: 1;
+}
+
+.mathviz-plot .axis .domain {
+  stroke: var(--plot-grid);
+}
+
+.mathviz-plot .axis text {
+  fill: var(--muted);
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10px;
+}
+
+.mathviz-plot .origin {
+  stroke: var(--plot-origin);
+  opacity: 1;
+}
+
+/* function-plot writes hover coordinates into a corner legend; MathViz shows
+   its own readout instead, so the built-in one is hidden. */
+.mathviz-plot .top-right-legend {
+  display: none;
+}
+
+.mathviz-plot .tip-x-line,
+.mathviz-plot .tip-y-line {
+  stroke: var(--muted);
+  opacity: 0.55;
+}
+
+.mathviz-plot .inner-tip circle {
+  stroke: var(--plot-bg);
+  stroke-width: 1.5px;
+}
+
+.mathviz-plot .inner-tip text {
+  paint-order: stroke;
+  stroke: var(--plot-bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- computed feature markers (Graph.tsx) ---------- */
+
+.mathviz-plot circle.mv-marker {
+  pointer-events: none;
+}
+
+.mathviz-plot text.mv-marker-label {
+  fill: var(--ink);
+  stroke: var(--plot-bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
